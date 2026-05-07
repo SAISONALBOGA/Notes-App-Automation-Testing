@@ -1,0 +1,27 @@
+image: python:3.12
+
+stages:
+  - test
+
+variables:
+  HEADLESS: "true"
+  BASE_URL: "https://practice.expandtesting.com/notes/app"
+  API_BASE_URL: "https://practice.expandtesting.com/notes/api"
+  NOTE_CATEGORY: "Home"
+
+before_script:
+  - python --version
+  - pip install --upgrade pip
+  - pip install -r requirements.txt
+
+automation_tests:
+  stage: test
+  script:
+    - pytest -n 2 -v --html=reports/report.html --self-contained-html --alluredir=reports/allure-results
+  artifacts:
+    when: always
+    paths:
+      - reports/
+      - screenshots/
+      - logs/
+    expire_in: 7 days

@@ -1,0 +1,9 @@
+selenium
+pytest
+requests
+webdriver-manager
+pytest-html
+allure-pytest
+pytest-xdist
+python-dotenv
+pytest-rerunfailures
